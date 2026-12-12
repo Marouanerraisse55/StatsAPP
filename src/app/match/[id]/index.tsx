@@ -451,8 +451,9 @@ function LiveStats({ match }: { match: Match }) {
   );
 
   // LiveStats is a desktop layout; below laptop width it scrolls sideways instead of squeezing.
+  // On wide screens it still scrolls up and down, so a window shorter than the layout never cuts it off.
   return width >= 1180 ? (
-    main
+    <ScrollView>{main}</ScrollView>
   ) : (
     <ScrollView horizontal contentContainerStyle={{ minWidth: 1180 }}>
       <ScrollView>{main}</ScrollView>
